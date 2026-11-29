@@ -7,7 +7,7 @@ use tokio_util::sync;
 
 type SessionState = collections::HashMap<String, SessionEntry>;
 
-type SessionData = collections::HashMap<String, String>;
+type SessionData = serde_json::Map<String, serde_json::Value>;
 
 #[derive(Debug, serde::Deserialize, serde::Serialize)]
 pub struct SessionEntry {
@@ -17,7 +17,7 @@ pub struct SessionEntry {
 }
 
 impl SessionEntry {
-    fn new(ttl: time::Duration, state: collections::HashMap<String, String>) -> Self {
+    fn new(ttl: time::Duration, state: SessionData) -> Self {
         let timer = time::SystemTime::now();
 
         Self { state, ttl, timer }

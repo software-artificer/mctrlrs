@@ -69,7 +69,7 @@ impl middleware::AuthSession for UserSession {
 }
 
 impl actix_web::FromRequest for UserSession {
-    type Error = <actix_session::Session as actix_web::FromRequest>::Error;
+    type Error = actix_web::error::Error;
     type Future = future::Ready<Result<Self, Self::Error>>;
 
     fn from_request(req: &actix_web::HttpRequest, _payload: &mut dev::Payload) -> Self::Future {
