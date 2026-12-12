@@ -189,7 +189,7 @@ async fn run_server(
 }
 
 fn configure_tls(tls: core::TlsConfig) -> Result<rustls::ServerConfig, String> {
-    rustls::crypto::ring::default_provider()
+    rustls::crypto::aws_lc_rs::default_provider()
         .install_default()
         .map_err(|_| "Failed to install the default TLS provider to ring".to_string())?;
 
