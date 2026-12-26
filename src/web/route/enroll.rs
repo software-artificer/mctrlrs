@@ -61,7 +61,7 @@ pub async fn get(
 }
 
 fn validate_token(config: &core::AppConfig, token: &str) -> TokenState {
-    let token_result = token.try_into();
+    let token_result = token.to_string().try_into();
     match token_result {
         Ok(token) => match core::Users::load(&config.users_file_path) {
             Ok(users) => {
