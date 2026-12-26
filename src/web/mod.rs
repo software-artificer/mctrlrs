@@ -9,7 +9,8 @@ use actix_web::{
     cookie::{self, time},
     error, http, web,
 };
-use std::{fs, io, net};
+use rustls::crypto::aws_lc_rs;
+use std::{fs, io, net, sync as std_sync};
 use tokio::signal::unix;
 use tokio_util::sync;
 
@@ -193,7 +194,11 @@ fn configure_tls(tls: core::TlsConfig) -> Result<rustls::ServerConfig, String> {
         .install_default()
         .map_err(|_| "Failed to install the default TLS provider to ring".to_string())?;
 
-    let config = rustls::ServerConfig::builder().with_no_client_auth();
+    let crypto_provider = std_sync::Arc::new(aws_lc_rs::default_provider());
+    let config = rustls::ServerConfig::builder_with_provider(crypto_provider)
+        .with_safe_default_protocol_versions()
+        .map_err(|err| err.to_string())?
+        .with_no_client_auth();
 
     let key_file = fs::File::open(&tls.key).map_err(|e| {
         format!(
