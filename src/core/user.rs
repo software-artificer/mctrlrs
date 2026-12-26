@@ -5,7 +5,7 @@ use argon2::{
 };
 use rand::distr::{self, SampleString};
 use secrecy::ExposeSecret;
-use std::{collections, fmt, fs, io, path};
+use std::{collections, fmt, fs, io, path, str};
 
 trait SafeString {
     fn is_safe(&self) -> bool;
@@ -87,14 +87,6 @@ impl TryFrom<String> for EnrollToken {
         } else {
             Err(InvalidTokenError)
         }
-    }
-}
-
-impl TryFrom<&str> for EnrollToken {
-    type Error = InvalidTokenError;
-
-    fn try_from(token: &str) -> Result<Self, Self::Error> {
-        token.to_string().try_into()
     }
 }
 
