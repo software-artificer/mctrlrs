@@ -34,7 +34,7 @@ dependencies = [
  "derive_more",
  "futures-core",
  "http-range",
- "impl-more 0.3.11",
+ "impl-more 0.3.12",
  "log",
  "mime",
  "mime_guess",
@@ -65,7 +65,7 @@ dependencies = [
  "http",
  "httparse",
  "httpdate",
- "impl-more 0.3.11",
+ "impl-more 0.3.12",
  "itoa",
  "language-tags",
  "mime",
@@ -130,14 +130,16 @@ dependencies = [
 
 [[package]]
 name = "actix-session"
-version = "0.12.0"
+version = "0.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a90513d33f07fa3c2d8394d3ad9cc3aade99584dde765b794547f0758be91835"
+checksum = "50f91763848d89170e8c0d19b7b1261ddc39eadc95a84c145727e6a3efeabf62"
 dependencies = [
  "actix-service",
  "actix-web",
  "anyhow",
  "derive_more",
+ "err-report",
+ "impl-more 0.3.12",
  "rand 0.10.5",
  "serde",
  "serde_json",
@@ -198,7 +200,7 @@ dependencies = [
  "futures-core",
  "futures-util",
  "hashify",
- "impl-more 0.3.11",
+ "impl-more 0.3.12",
  "itoa",
  "language-tags",
  "log",
@@ -711,6 +713,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
 
 [[package]]
+name = "err-report"
+version = "0.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd76b65d949b99a3e171aeac4221313132ef4bc0050745e1a0ddabcb6e47aad8"
+
+[[package]]
 name = "errno"
 version = "0.3.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1068,9 +1076,9 @@ checksum = "e8a5a9a0ff0086c7a148acb942baaabeadf9504d10400b5a05645853729b9cd2"
 
 [[package]]
 name = "impl-more"
-version = "0.3.11"
+version = "0.3.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
+checksum = "63da4d6d0ae9446830a8ff5d89c82f6491d846605f71af5cc533e7c75b425a26"
 
 [[package]]
 name = "indexmap"
